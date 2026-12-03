@@ -1,0 +1,7 @@
+{
+  "music.void": {
+    "sounds": [
+      { "name": "fracturedlastlife:music/void", "stream": true }
+    ]
+  }
+}

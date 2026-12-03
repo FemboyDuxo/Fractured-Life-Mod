@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "fracturedlastlife",
+	"version": "${version}",
+	"name": "Fractured Life",
+	"description": "Fractured Life Mod.",
+	"authors": ["duxo"],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["gay.duxo.FracturedLife"],
+		"client": ["gay.duxo.client.FracturedLifeClient"]
+	},
+	"mixins": [
+		{
+			"config": "fracturedlastlife.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

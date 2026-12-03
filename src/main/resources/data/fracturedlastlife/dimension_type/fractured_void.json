@@ -1,0 +1,26 @@
+{
+  "has_skylight": true,
+  "has_ceiling": false,
+  "has_fixed_time": true,
+  "has_ender_dragon_fight": false,
+  "coordinate_scale": 1.0,
+  "ambient_light": 0.25,
+  "min_y": 0,
+  "height": 256,
+  "logical_height": 256,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 0,
+  "cardinal_light": "default",
+  "skybox": "end",
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "fracturedlastlife:music.void",
+        "min_delay": 0,
+        "max_delay": 0,
+        "replace_current_music": true
+      }
+    }
+  }
+}
