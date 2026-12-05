@@ -9,22 +9,24 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
-/** Config file: <game dir>/config/fracturedlastlife.json */
 public final class FracturedConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static FracturedConfig instance = new FracturedConfig();
 
-    /** Seconds in the Nether before the sickness starts (first penalty). */
     public int netherSicknessSeconds = 600;
-    /** Seconds in the End before the sickness starts (first penalty). */
     public int endSicknessSeconds = 600;
-    /** Seconds between each further penalty once the sickness has started. */
     public int penaltyIntervalSeconds = 60;
-    /** Max health lost per penalty, in half hearts. */
     public int halfHeartsPerPenalty = 1;
-    /** true: penalties keep repeating. false: only one penalty per visit. */
     public boolean repeatPenalty = true;
+
+    public String contractTag = "contract_signed";
+    public String lastLifeTeam = "lives_1";
+    public int chainSeconds = 10;
+
+    public List<String> returnPlayers = new ArrayList<>();
 
     public static FracturedConfig get() {
         return instance;
@@ -42,7 +44,6 @@ public final class FracturedConfig {
             }
         }
         instance.sanitise();
-        // Always write back so new options appear in old files.
         try (Writer writer = Files.newBufferedWriter(path)) {
             GSON.toJson(instance, writer);
         } catch (IOException e) {
@@ -55,5 +56,10 @@ public final class FracturedConfig {
         endSicknessSeconds = Math.max(1, endSicknessSeconds);
         penaltyIntervalSeconds = Math.max(1, penaltyIntervalSeconds);
         halfHeartsPerPenalty = Math.max(1, halfHeartsPerPenalty);
+        chainSeconds = Math.max(1, chainSeconds);
+        if (contractTag == null || contractTag.isBlank()) contractTag = "contract_signed";
+        if (lastLifeTeam == null || lastLifeTeam.isBlank()) lastLifeTeam = "lives_1";
+        if (returnPlayers == null) returnPlayers = new ArrayList<>();
+        returnPlayers.removeIf(n -> n == null || n.isBlank());
     }
 }

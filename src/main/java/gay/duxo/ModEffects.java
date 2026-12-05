@@ -9,10 +9,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-/**
- * The two sickness effects. Each level of the effect removes 1 max health (half a heart),
- * so amplifier N = (N + 1) half hearts lost. Icons: textures/mob_effect/<name>.png
- */
 public final class ModEffects {
     public static final Holder<MobEffect> NETHER_SICKNESS = register("nether_sickness", 0xA83232);
     public static final Holder<MobEffect> END_SICKNESS = register("end_sickness", 0x7B4FA8);
@@ -24,7 +20,6 @@ public final class ModEffects {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, id, effect);
     }
 
-    /** Forces class loading so the effects register during mod init. */
     public static void init() {}
 
     private static final class SicknessEffect extends MobEffect {

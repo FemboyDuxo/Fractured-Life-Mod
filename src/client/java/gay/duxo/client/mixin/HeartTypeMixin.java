@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Swaps the normal red hearts for the Nether / End hearts while the matching sickness is active. */
 @Mixin(targets = "net.minecraft.client.gui.Hud$HeartType")
 public abstract class HeartTypeMixin {
 
@@ -25,7 +24,7 @@ public abstract class HeartTypeMixin {
             case "hud/heart/full_blinking" -> "full_blinking";
             case "hud/heart/half" -> "half";
             case "hud/heart/half_blinking" -> "half_blinking";
-            default -> null; // containers, poison, wither, frozen, absorption: leave alone
+            default -> null;
         };
         if (suffix == null) return;
 

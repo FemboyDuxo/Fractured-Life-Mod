@@ -15,11 +15,18 @@ public class FracturedLife implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		FracturedVirusVeryEvil.register();
+		VoidCommand.register();
+		ReturnManager.register();
+		ChainManager.register();
 		ModItems.init();
 		ModSounds.init();
 		FracturedConfig.load();
 		ModEffects.init();
 		SicknessManager.register();
 		LOGGER.info("Fractured Life loaded");
+
+		org.spongepowered.asm.mixin.Mixins.getConfigs()
+				.forEach(c -> LOGGER.info("[Fractured Life] mixin config registered: {}", c.getName()));
 	}
 }

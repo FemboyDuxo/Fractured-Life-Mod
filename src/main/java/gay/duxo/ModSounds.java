@@ -13,6 +13,5 @@ public final class ModSounds {
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
     }
 
-    /** Forces class loading so the sound registers during mod init. */
     public static void init() {}
 }

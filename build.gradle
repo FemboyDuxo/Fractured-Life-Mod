@@ -40,6 +40,7 @@ loom {
 dependencies {
 
 	localRuntime "me.djtheredstoner:DevAuth-fabric:1.2.2", "maven.modrinth:YBz7DOs8:tSrAp0gK"
+	localRuntime "maven.modrinth:aLasQi8P:vWiA7Dde"
 
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

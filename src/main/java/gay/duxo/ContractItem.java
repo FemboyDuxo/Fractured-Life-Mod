@@ -23,13 +23,11 @@ public class ContractItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        // Already signed: do nothing.
         if (Boolean.TRUE.equals(stack.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE))) {
             return InteractionResult.PASS;
         }
 
         if (level instanceof ServerLevel serverLevel) {
-            // Event 35 = totem of undying pop (particles, sound and the on-screen animation).
             serverLevel.broadcastEntityEvent(player, (byte) 35);
 
             stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -38,6 +36,8 @@ public class ContractItem extends Item {
                             .withStyle(ChatFormatting.GRAY)
                             .withStyle(style -> style.withItalic(false))
             )));
+
+            player.addTag(FracturedConfig.get().contractTag);
         }
         return InteractionResult.SUCCESS;
     }

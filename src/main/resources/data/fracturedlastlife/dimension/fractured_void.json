@@ -8,7 +8,8 @@
       "lakes": false,
       "structure_overrides": [],
       "layers": [
-        { "block": "minecraft:barrier", "height": 1 }
+        { "block": "minecraft:barrier", "height": 1 },
+        { "block":  "minecraft:end_portal", "height": 1}
       ]
     }
   }

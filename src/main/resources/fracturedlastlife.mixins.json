@@ -1,9 +1,11 @@
 {
 	"required": true,
-	"package": "gay.duxo.client.mixin",
+	"package": "gay.duxo.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": [
-		"HeartTypeMixin"
+	"mixins": [
+		"PlayerListMixin",
+		"ClientboundPlayerInfoUpdatePacketAccessor",
+		"ServerCommonPacketListenerImplMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

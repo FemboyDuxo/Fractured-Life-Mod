@@ -36,7 +36,7 @@ public final class SicknessManager {
         boolean initialised;
         Sickness current;
         int ticks;
-        int points; // half hearts lost in the current dimension
+        int points;
         boolean penalisedThisVisit;
     }
 
@@ -47,7 +47,6 @@ public final class SicknessManager {
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(SicknessManager::tick);
 
-        // Dying and respawning gives every heart back.
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             if (!alive) {
                 for (Sickness s : Sickness.values()) newPlayer.removeEffect(s.effect);
@@ -80,7 +79,6 @@ public final class SicknessManager {
         State st = STATES.computeIfAbsent(player.getUUID(), k -> new State());
 
         if (!st.initialised) {
-            // First time we see this player (joined / server started): pick up any saved effect.
             st.initialised = true;
             st.current = now;
             st.ticks = 0;
@@ -89,7 +87,6 @@ public final class SicknessManager {
             st.penalisedThisVisit = st.points > 0;
             removeOthers(player, now);
         } else if (st.current != now) {
-            // Changed dimension: leaving a sick dimension removes its effect, entering starts fresh.
             st.current = now;
             st.ticks = 0;
             st.points = 0;
@@ -97,15 +94,15 @@ public final class SicknessManager {
             removeOthers(player, now);
         }
 
+        if (ChainManager.isChained(player)) return;
+
         if (now == null || player.isCreative() || player.isSpectator()) return;
-        // Adopt effect levels that came from outside the timer (e.g. /effect give).
         MobEffectInstance given = player.getEffect(now.effect);
         if (given != null && given.getAmplifier() + 1 > st.points) {
             st.points = given.getAmplifier() + 1;
             st.penalisedThisVisit = true;
         }
 
-        // If something (e.g. milk) cleared the effect, put it back.
         if (st.points > 0 && server.getTickCount() % 20 == 0 && !player.hasEffect(now.effect)) {
             applyEffect(player, now, st.points);
         }
@@ -113,7 +110,6 @@ public final class SicknessManager {
         FracturedConfig cfg = FracturedConfig.get();
         if (!cfg.repeatPenalty && st.penalisedThisVisit) return;
 
-        // Before the first penalty wait the full delay; after that wait the shorter interval.
         int delaySeconds = st.points == 0
                 ? (now == Sickness.NETHER ? cfg.netherSicknessSeconds : cfg.endSicknessSeconds)
                 : cfg.penaltyIntervalSeconds;
@@ -125,7 +121,12 @@ public final class SicknessManager {
 
         double baseHealth = player.getAttributeBaseValue(Attributes.MAX_HEALTH);
         if (st.points >= baseHealth) {
-            // 0 hearts left: die. Respawn handler restores everything.
+
+            if (ChainManager.tryStart(player)) {
+                applyEffect(player, now, st.points);
+                return;
+            }
+
             st.points = 0;
             player.removeEffect(now.effect);
             Level level = player.level();
@@ -139,7 +140,6 @@ public final class SicknessManager {
     }
 
     private static void applyEffect(ServerPlayer player, Sickness sickness, int points) {
-        // Remove first so the new level always replaces the old one cleanly.
         player.removeEffect(sickness.effect);
         player.addEffect(new MobEffectInstance(
                 sickness.effect, MobEffectInstance.INFINITE_DURATION, points - 1, false, false, true));

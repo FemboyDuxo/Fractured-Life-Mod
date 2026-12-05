@@ -3,8 +3,8 @@
 	"id": "fracturedlastlife",
 	"version": "${version}",
 	"name": "Fractured Life",
-	"description": "Fractured Life Mod.",
-	"authors": ["duxo"],
+	"description": "The official mod for Fractured Life",
+	"authors": ["Duxo's lack of sleep"],
 	"license": "CC0-1.0",
 	"environment": "*",
 	"entrypoints": {
@@ -12,6 +12,7 @@
 		"client": ["gay.duxo.client.FracturedLifeClient"]
 	},
 	"mixins": [
+		"fracturedlastlife.mixins.json",
 		{
 			"config": "fracturedlastlife.client.mixins.json",
 			"environment": "client"
